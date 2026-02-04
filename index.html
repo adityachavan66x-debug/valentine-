@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>My Valentine</title>
+<title>Valentine</title>
 
 <style>
 body{
@@ -11,108 +11,73 @@ height:100vh;
 display:flex;
 justify-content:center;
 align-items:center;
-font-family:Arial;
-overflow:hidden;
 background:#ffc0cb;
+font-family:Arial;
 }
 
 .card{
 background:white;
-padding:35px;
+padding:30px;
 border-radius:20px;
-max-width:420px;
 text-align:center;
+max-width:400px;
 }
 
 img{
 width:200px;
-border-radius:15px;
+border-radius:12px;
 margin-bottom:15px;
 }
 
 button{
-padding:12px 25px;
+padding:12px 20px;
 margin:10px;
-font-size:17px;
+font-size:16px;
 border:none;
 border-radius:10px;
 cursor:pointer;
 }
 
-#no{
-position:absolute;
-}
-
-.heart{
-position:absolute;
-animation:float 6s infinite;
-opacity:.6;
-}
-
-@keyframes float{
-0%{transform:translateY(0)}
-100%{transform:translateY(-800px)}
-}
+#no{position:absolute;}
 </style>
 </head>
 
 <body>
 
-<div class="card" id="box"></div>
-
-<audio id="music">
-<source src="https://files.catbox.moe/q3k8hx.mp3">
-</audio>
+<div class="card" id="box">
+<img src="photo.jpg">
+<h2>I saw you at the gym.</h2>
+<p>First time… couldn’t get you out of my mind.</p>
+<button onclick="next()">Next</button>
+</div>
 
 <script>
 
-const box = document.getElementById("box");
-
 const slides = [
-{bg:"#ffc0cb",title:"I saw you at the gym.",text:"First time… couldn’t get you out of my mind.",img:"photo.jpg"},
-{bg:"#ffb6c1",title:"",text:"Crazy part? I liked you for almost 2 years without knowing you."},
-{bg:"#ffd1dc",title:"January 10th.",text:"That’s when I finally got the guts and started talking to you."},
-{bg:"#ffe4e1",title:"",text:"First time we met… awkward 😅 but perfect."},
-{bg:"#ffc0cb",title:"",text:"Then we hit it off. Laughing. Hanging out. Falling."},
-{bg:"#ffb6c1",title:"",text:"On Girlfriend’s Day, I officially asked you out ❤️"},
-{bg:"#ffd1dc",title:"",text:"And now it’s that time of year…"},
-{bg:"#ffe4e1",title:"",text:"I’m blessed to ask my girlfriend something special."}
+"I liked you for almost 2 years without knowing you.",
+"January 10th — that’s when I finally started talking to you.",
+"First time we met… awkward 😅 but perfect.",
+"Then we hit it off. Laughing. Hanging out. Falling.",
+"On Girlfriend’s Day, I officially asked you out ❤️",
+"And now it’s that time of year…"
 ];
 
-let i=0;
+let i = 0;
 
 function next(){
-if(i>=slides.length){valentine();return;}
-
-document.body.style.background=slides[i].bg;
-
-box.innerHTML=`
-${slides[i].img?`<img src="${slides[i].img}">`:""}
-<h2>${slides[i].title}</h2>
-<p>${slides[i].text}</p>
+if(i >= slides.length){
+valentine();
+return;
+}
+document.getElementById("box").innerHTML = `
+<h2>${slides[i]}</h2>
 <button onclick="next()">Next</button>
 `;
-
 i++;
 }
 
-function hearts(){
-for(let k=0;k<15;k++){
-let h=document.createElement("div");
-h.className="heart";
-h.innerHTML="❤️";
-h.style.left=Math.random()*100+"%";
-h.style.bottom="-20px";
-h.style.fontSize=Math.random()*30+15+"px";
-document.body.appendChild(h);
-}
-}
-
 function valentine(){
-hearts();
-document.getElementById("music").play();
-
-box.innerHTML=`
+document.getElementById("box").innerHTML = `
 <h1>Will you be my Valentine? 💘</h1>
 <button onclick="yes()">Yes</button>
 <button id="no" onmouseover="move()">No</button>
@@ -125,15 +90,9 @@ no.style.top=Math.random()*80+"%";
 }
 
 function yes(){
-document.body.style.background="#ff69b4";
-box.innerHTML=`
-<h1>I adore you ❤️</h1>
-<p>*virtual kiss*</p>
-<button onclick="location.reload()">Replay story</button>
-`;
+document.getElementById("box").innerHTML =
+"<h1>I adore you ❤️</h1><button onclick='location.reload()'>Replay</button>";
 }
-
-next();
 
 </script>
 
