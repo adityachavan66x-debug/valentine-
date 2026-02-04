@@ -13,29 +13,48 @@ height:100vh;
 display:flex;
 justify-content:center;
 align-items:center;
-background:linear-gradient(135deg,#ffd6e8,#ffc3d9);
 font-family:Poppins;
 overflow:hidden;
+background:radial-gradient(circle at top,#ffd1e8,#ff9fc4,#ff6fa1);
+animation:bgmove 10s infinite alternate;
+}
+
+@keyframes bgmove{
+from{background-position:0%}
+to{background-position:100%}
+}
+
+.bg-heart{
+position:absolute;
+font-size:40px;
+opacity:.15;
+animation:float 12s infinite linear;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-1200px)}
 }
 
 .card{
-background:white;
-padding:40px;
-border-radius:30px;
+backdrop-filter:blur(20px);
+background:rgba(255,255,255,.75);
+padding:45px;
+border-radius:35px;
 width:380px;
 text-align:center;
-box-shadow:0 20px 50px rgba(0,0,0,.15);
-animation:fade .8s ease;
+box-shadow:0 30px 80px rgba(0,0,0,.25);
+animation:pop .6s ease;
+z-index:2;
 }
 
-@keyframes fade{
+@keyframes pop{
 from{transform:scale(.9);opacity:0}
 to{transform:scale(1);opacity:1}
 }
 
 h2{
 font-family:Playfair Display;
-margin-bottom:10px;
 }
 
 img{
@@ -45,31 +64,34 @@ margin-bottom:15px;
 }
 
 button{
-padding:12px 30px;
+padding:12px 35px;
 border:none;
-border-radius:20px;
+border-radius:30px;
 font-size:16px;
 cursor:pointer;
-background:#ff6fa1;
+background:#ff4f8b;
 color:white;
 }
 
 #no{
 position:absolute;
-background:#ddd;
+background:#eee;
 color:black;
 }
 
-.heart{
+.sparkle{
 position:absolute;
-font-size:20px;
-animation:float 6s infinite;
-opacity:.6;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+opacity:.7;
+animation:fade 2s infinite;
 }
 
-@keyframes float{
-0%{transform:translateY(0)}
-100%{transform:translateY(-800px)}
+@keyframes fade{
+0%{opacity:1}
+100%{opacity:0}
 }
 </style>
 </head>
@@ -78,7 +100,7 @@ opacity:.6;
 
 <div class="card" id="box"></div>
 
-<!-- Song (hidden YouTube autoplay) -->
+<!-- Adore You – Karan Aujla autoplay -->
 <iframe width="0" height="0" src="https://www.youtube.com/embed/4adZ7AguVcw?autoplay=1" allow="autoplay"></iframe>
 
 <script>
@@ -87,13 +109,13 @@ const box=document.getElementById("box");
 
 const slides=[
 {t:"I saw you at the gym.",d:"First time… couldn’t get you out of my mind.",img:"photo.jpg"},
-{t:"","d":"Crazy part? I liked you for almost 2 years without knowing you."},
-{t:"January 10th.","d":"That’s when I finally got the guts and started talking to you."},
+{t:"","d":"Crazy part? I wanted you for almost 2 years without even knowing you."},
+{t:"January 10th.","d":"That’s when I finally got the courage to talk to you."},
 {t:"","d":"First time we met… awkward 😅 but perfect."},
-{t:"","d":"Then we hit it off. Laughing. Hanging out. Falling."},
-{t:"","d":"On Girlfriend’s Day, I officially asked you out ❤️"},
+{t:"","d":"Then we clicked. Laughing. Hanging out. Falling."},
+{t:"","d":"On Girlfriend’s Day, I made it official ❤️"},
 {t:"","d":"And now it’s that time of year…"},
-{t:"","d":"I’m blessed to ask my girlfriend something special."}
+{t:"","d":"I get to ask my favorite person something special."}
 ];
 
 let i=0;
@@ -111,18 +133,31 @@ i++;
 }
 
 function hearts(){
-for(let k=0;k<20;k++){
+for(let k=0;k<25;k++){
 let h=document.createElement("div");
-h.className="heart";
+h.className="bg-heart";
 h.innerHTML="❤️";
 h.style.left=Math.random()*100+"%";
-h.style.bottom="-20px";
+h.style.bottom="-40px";
+h.style.animationDuration=Math.random()*6+6+"s";
 document.body.appendChild(h);
 }
 }
 
+function sparkles(){
+setInterval(()=>{
+let s=document.createElement("div");
+s.className="sparkle";
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),2000);
+},200);
+}
+
 function valentine(){
 hearts();
+sparkles();
 box.innerHTML=`
 <h2>Will you be my Valentine? 💘</h2>
 <button onclick="yes()">Yes</button>
@@ -136,11 +171,11 @@ no.style.top=Math.random()*80+"%";
 }
 
 function yes(){
-document.body.style.background="#ff9fc4";
+document.body.style.background="#ff3f7f";
 box.innerHTML=`
-<h2>I adore you ❤️</h2>
-<p>Forever yours.</p>
-<button onclick="location.reload()">Replay</button>
+<h2>You’re not just my Valentine.</h2>
+<p>You’re my favorite hello,<br>my safest place,<br>and my forever person ❤️</p>
+<button onclick="location.reload()">Replay our story</button>
 `;
 }
 
