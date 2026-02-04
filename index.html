@@ -2,7 +2,9 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Valentine</title>
+<title>My Valentine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
 
 <style>
 body{
@@ -11,74 +13,118 @@ height:100vh;
 display:flex;
 justify-content:center;
 align-items:center;
-background:#ffc0cb;
-font-family:Arial;
+background:linear-gradient(135deg,#ffd6e8,#ffc3d9);
+font-family:Poppins;
+overflow:hidden;
 }
 
 .card{
 background:white;
-padding:30px;
-border-radius:20px;
+padding:40px;
+border-radius:30px;
+width:380px;
 text-align:center;
-max-width:400px;
+box-shadow:0 20px 50px rgba(0,0,0,.15);
+animation:fade .8s ease;
+}
+
+@keyframes fade{
+from{transform:scale(.9);opacity:0}
+to{transform:scale(1);opacity:1}
+}
+
+h2{
+font-family:Playfair Display;
+margin-bottom:10px;
 }
 
 img{
 width:200px;
-border-radius:12px;
+border-radius:20px;
 margin-bottom:15px;
 }
 
 button{
-padding:12px 20px;
-margin:10px;
-font-size:16px;
+padding:12px 30px;
 border:none;
-border-radius:10px;
+border-radius:20px;
+font-size:16px;
 cursor:pointer;
+background:#ff6fa1;
+color:white;
 }
 
-#no{position:absolute;}
+#no{
+position:absolute;
+background:#ddd;
+color:black;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 6s infinite;
+opacity:.6;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-800px)}
+}
 </style>
 </head>
 
 <body>
 
-<div class="card" id="box">
-<img src="photo.jpg">
-<h2>I saw you at the gym.</h2>
-<p>First time… couldn’t get you out of my mind.</p>
-<button onclick="next()">Next</button>
-</div>
+<div class="card" id="box"></div>
+
+<!-- Song (hidden YouTube autoplay) -->
+<iframe width="0" height="0" src="https://www.youtube.com/embed/4adZ7AguVcw?autoplay=1" allow="autoplay"></iframe>
 
 <script>
 
-const slides = [
-"I liked you for almost 2 years without knowing you.",
-"January 10th — that’s when I finally started talking to you.",
-"First time we met… awkward 😅 but perfect.",
-"Then we hit it off. Laughing. Hanging out. Falling.",
-"On Girlfriend’s Day, I officially asked you out ❤️",
-"And now it’s that time of year…"
+const box=document.getElementById("box");
+
+const slides=[
+{t:"I saw you at the gym.",d:"First time… couldn’t get you out of my mind.",img:"photo.jpg"},
+{t:"","d":"Crazy part? I liked you for almost 2 years without knowing you."},
+{t:"January 10th.","d":"That’s when I finally got the guts and started talking to you."},
+{t:"","d":"First time we met… awkward 😅 but perfect."},
+{t:"","d":"Then we hit it off. Laughing. Hanging out. Falling."},
+{t:"","d":"On Girlfriend’s Day, I officially asked you out ❤️"},
+{t:"","d":"And now it’s that time of year…"},
+{t:"","d":"I’m blessed to ask my girlfriend something special."}
 ];
 
-let i = 0;
+let i=0;
 
 function next(){
-if(i >= slides.length){
-valentine();
-return;
-}
-document.getElementById("box").innerHTML = `
-<h2>${slides[i]}</h2>
+if(i>=slides.length){valentine();return;}
+
+box.innerHTML=`
+${slides[i].img?`<img src="${slides[i].img}">`:""}
+<h2>${slides[i].t}</h2>
+<p>${slides[i].d}</p>
 <button onclick="next()">Next</button>
 `;
 i++;
 }
 
+function hearts(){
+for(let k=0;k<20;k++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"%";
+h.style.bottom="-20px";
+document.body.appendChild(h);
+}
+}
+
 function valentine(){
-document.getElementById("box").innerHTML = `
-<h1>Will you be my Valentine? 💘</h1>
+hearts();
+box.innerHTML=`
+<h2>Will you be my Valentine? 💘</h2>
 <button onclick="yes()">Yes</button>
 <button id="no" onmouseover="move()">No</button>
 `;
@@ -90,9 +136,15 @@ no.style.top=Math.random()*80+"%";
 }
 
 function yes(){
-document.getElementById("box").innerHTML =
-"<h1>I adore you ❤️</h1><button onclick='location.reload()'>Replay</button>";
+document.body.style.background="#ff9fc4";
+box.innerHTML=`
+<h2>I adore you ❤️</h2>
+<p>Forever yours.</p>
+<button onclick="location.reload()">Replay</button>
+`;
 }
+
+next();
 
 </script>
 
