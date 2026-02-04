@@ -2,11 +2,12 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>My Valentine</title>
+<title>Valentine</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
 
 <style>
+
 body{
 margin:0;
 height:100vh;
@@ -15,35 +16,30 @@ justify-content:center;
 align-items:center;
 font-family:Poppins;
 overflow:hidden;
-background:radial-gradient(circle at top,#ffd1e8,#ff9fc4,#ff6fa1);
-animation:bgmove 10s infinite alternate;
+background:radial-gradient(circle at top,#ffd1e8,#ff7fa8,#b3003c);
 }
 
-@keyframes bgmove{
-from{background-position:0%}
-to{background-position:100%}
-}
-
-.bg-heart{
+.layer{
 position:absolute;
-font-size:40px;
+inset:0;
+background-image:url("https://i.imgur.com/8yZQF9n.png");
 opacity:.15;
-animation:float 12s infinite linear;
+animation:drift 40s linear infinite;
 }
 
-@keyframes float{
-0%{transform:translateY(0)}
-100%{transform:translateY(-1200px)}
+@keyframes drift{
+from{background-position:0 0}
+to{background-position:600px 600px}
 }
 
 .card{
-backdrop-filter:blur(20px);
-background:rgba(255,255,255,.75);
+backdrop-filter:blur(25px);
+background:rgba(255,255,255,.8);
 padding:45px;
 border-radius:35px;
 width:380px;
 text-align:center;
-box-shadow:0 30px 80px rgba(0,0,0,.25);
+box-shadow:0 30px 90px rgba(0,0,0,.35);
 animation:pop .6s ease;
 z-index:2;
 }
@@ -69,7 +65,7 @@ border:none;
 border-radius:30px;
 font-size:16px;
 cursor:pointer;
-background:#ff4f8b;
+background:#b3003c;
 color:white;
 }
 
@@ -79,13 +75,25 @@ background:#eee;
 color:black;
 }
 
+.heart{
+position:absolute;
+font-size:28px;
+opacity:.6;
+animation:float 8s infinite linear;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-1200px)}
+}
+
 .sparkle{
 position:absolute;
 width:6px;
 height:6px;
 background:white;
 border-radius:50%;
-opacity:.7;
+opacity:.8;
 animation:fade 2s infinite;
 }
 
@@ -93,15 +101,20 @@ animation:fade 2s infinite;
 0%{opacity:1}
 100%{opacity:0}
 }
+
 </style>
 </head>
 
 <body>
 
+<div class="layer"></div>
+
 <div class="card" id="box"></div>
 
-<!-- Adore You – Karan Aujla autoplay -->
-<iframe width="0" height="0" src="https://www.youtube.com/embed/4adZ7AguVcw?autoplay=1" allow="autoplay"></iframe>
+<!-- Admirin’ You – Karan Aujla -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/k85UB5b6pJU?autoplay=1"
+allow="autoplay"></iframe>
 
 <script>
 
@@ -109,13 +122,13 @@ const box=document.getElementById("box");
 
 const slides=[
 {t:"I saw you at the gym.",d:"First time… couldn’t get you out of my mind.",img:"photo.jpg"},
-{t:"","d":"Crazy part? I wanted you for almost 2 years without even knowing you."},
-{t:"January 10th.","d":"That’s when I finally got the courage to talk to you."},
-{t:"","d":"First time we met… awkward 😅 but perfect."},
-{t:"","d":"Then we clicked. Laughing. Hanging out. Falling."},
-{t:"","d":"On Girlfriend’s Day, I made it official ❤️"},
-{t:"","d":"And now it’s that time of year…"},
-{t:"","d":"I get to ask my favorite person something special."}
+{t:"",d:"Crazy part? I wanted you for almost 2 years without even knowing you."},
+{t:"January 10th.",d:"That’s when I finally had the guts to talk to you."},
+{t:"",d:"First time we met… awkward 😅 but perfect."},
+{t:"",d:"Then we clicked. Laughing. Hanging out. Falling."},
+{t:"",d:"On Girlfriend’s Day, I officially asked you out ❤️"},
+{t:"",d:"And now it’s that time of year…"},
+{t:"",d:"I get to ask my favorite person something special."}
 ];
 
 let i=0;
@@ -135,11 +148,10 @@ i++;
 function hearts(){
 for(let k=0;k<25;k++){
 let h=document.createElement("div");
-h.className="bg-heart";
+h.className="heart";
 h.innerHTML="❤️";
 h.style.left=Math.random()*100+"%";
 h.style.bottom="-40px";
-h.style.animationDuration=Math.random()*6+6+"s";
 document.body.appendChild(h);
 }
 }
@@ -152,14 +164,14 @@ s.style.left=Math.random()*100+"%";
 s.style.top=Math.random()*100+"%";
 document.body.appendChild(s);
 setTimeout(()=>s.remove(),2000);
-},200);
+},250);
 }
 
 function valentine(){
 hearts();
 sparkles();
 box.innerHTML=`
-<h2>Will you be my Valentine? 💘</h2>
+<h2>Will you be my Valentine? 💌</h2>
 <button onclick="yes()">Yes</button>
 <button id="no" onmouseover="move()">No</button>
 `;
@@ -171,10 +183,10 @@ no.style.top=Math.random()*80+"%";
 }
 
 function yes(){
-document.body.style.background="#ff3f7f";
+document.body.style.background="#b3003c";
 box.innerHTML=`
-<h2>You’re not just my Valentine.</h2>
-<p>You’re my favorite hello,<br>my safest place,<br>and my forever person ❤️</p>
+<h2>Thank you for being my baby girl.</h2>
+<p>I’m grateful for you — always. ❤️</p>
 <button onclick="location.reload()">Replay our story</button>
 `;
 }
