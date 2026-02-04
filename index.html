@@ -23,7 +23,7 @@ background:radial-gradient(circle at top,#ffd1e8,#ff7fa8,#b3003c);
 position:absolute;
 inset:0;
 background-image:url("https://i.imgur.com/8yZQF9n.png");
-opacity:.15;
+opacity:.12;
 animation:drift 40s linear infinite;
 }
 
@@ -40,18 +40,11 @@ border-radius:35px;
 width:380px;
 text-align:center;
 box-shadow:0 30px 90px rgba(0,0,0,.35);
-animation:pop .6s ease;
+transition:.2s;
 z-index:2;
 }
 
-@keyframes pop{
-from{transform:scale(.9);opacity:0}
-to{transform:scale(1);opacity:1}
-}
-
-h2{
-font-family:Playfair Display;
-}
+h2{font-family:Playfair Display;}
 
 img{
 width:200px;
@@ -87,19 +80,26 @@ animation:float 8s infinite linear;
 100%{transform:translateY(-1200px)}
 }
 
-.sparkle{
+.confetti{
 position:absolute;
-width:6px;
-height:6px;
-background:white;
-border-radius:50%;
-opacity:.8;
-animation:fade 2s infinite;
+width:10px;
+height:10px;
+background:red;
+animation:fall 3s linear forwards;
 }
 
-@keyframes fade{
-0%{opacity:1}
-100%{opacity:0}
+@keyframes fall{
+to{transform:translateY(800px) rotate(360deg);opacity:0}
+}
+
+.envelope{
+font-size:80px;
+animation:open .8s ease forwards;
+}
+
+@keyframes open{
+from{transform:scale(.7)}
+to{transform:scale(1)}
 }
 
 </style>
@@ -111,42 +111,44 @@ animation:fade 2s infinite;
 
 <div class="card" id="box"></div>
 
-<!-- Admirin’ You – Karan Aujla -->
-<iframe width="0" height="0"
-src="https://www.youtube.com/embed/k85UB5b6pJU?autoplay=1"
-allow="autoplay"></iframe>
+<!-- Admirin You -->
+<iframe width="0" height="0" src="https://www.youtube.com/embed/k85UB5b6pJU?autoplay=1" allow="autoplay"></iframe>
 
 <script>
 
 const box=document.getElementById("box");
+const card=document.querySelector(".card");
+
+document.addEventListener("mousemove",e=>{
+let x=(window.innerWidth/2-e.clientX)/40;
+let y=(window.innerHeight/2-e.clientY)/40;
+card.style.transform=`rotateY(${x}deg) rotateX(${y}deg)`;
+});
 
 const slides=[
-{t:"I saw you at the gym.",d:"First time… couldn’t get you out of my mind.",img:"photo.jpg"},
-{t:"",d:"Crazy part? I wanted you for almost 2 years without even knowing you."},
-{t:"January 10th.",d:"That’s when I finally had the guts to talk to you."},
-{t:"",d:"First time we met… awkward 😅 but perfect."},
-{t:"",d:"Then we clicked. Laughing. Hanging out. Falling."},
-{t:"",d:"On Girlfriend’s Day, I officially asked you out ❤️"},
-{t:"",d:"And now it’s that time of year…"},
-{t:"",d:"I get to ask my favorite person something special."}
+"I saw you at the gym… and somehow you stayed in my head.",
+"Crazy part? I wanted you for almost two years without knowing you.",
+"January 10th — I finally found the courage to talk to you.",
+"First time we met… awkward 😅 but perfect.",
+"Then we clicked. Laughing. Hanging out. Falling.",
+"On Girlfriend’s Day, I made it official ❤️",
+"And now… I get to ask you something special."
 ];
 
 let i=0;
 
 function next(){
-if(i>=slides.length){valentine();return;}
-
-box.innerHTML=`
-${slides[i].img?`<img src="${slides[i].img}">`:""}
-<h2>${slides[i].t}</h2>
-<p>${slides[i].d}</p>
-<button onclick="next()">Next</button>
-`;
+if(i>=slides.length){envelope();return;}
+box.innerHTML=`<h2>${slides[i]}</h2><button onclick="next()">Next</button>`;
 i++;
 }
 
+function envelope(){
+box.innerHTML=`<div class="envelope">💌</div><p>You have a message…</p><button onclick="valentine()">Open</button>`;
+}
+
 function hearts(){
-for(let k=0;k<25;k++){
+for(let k=0;k<20;k++){
 let h=document.createElement("div");
 h.className="heart";
 h.innerHTML="❤️";
@@ -156,22 +158,10 @@ document.body.appendChild(h);
 }
 }
 
-function sparkles(){
-setInterval(()=>{
-let s=document.createElement("div");
-s.className="sparkle";
-s.style.left=Math.random()*100+"%";
-s.style.top=Math.random()*100+"%";
-document.body.appendChild(s);
-setTimeout(()=>s.remove(),2000);
-},250);
-}
-
 function valentine(){
 hearts();
-sparkles();
 box.innerHTML=`
-<h2>Will you be my Valentine? 💌</h2>
+<h2>Will you be my Valentine?</h2>
 <button onclick="yes()">Yes</button>
 <button id="no" onmouseover="move()">No</button>
 `;
@@ -182,11 +172,22 @@ no.style.left=Math.random()*80+"%";
 no.style.top=Math.random()*80+"%";
 }
 
+function confetti(){
+for(let i=0;i<80;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"%";
+c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+document.body.appendChild(c);
+}
+}
+
 function yes(){
+confetti();
 document.body.style.background="#b3003c";
 box.innerHTML=`
 <h2>Thank you for being my baby girl.</h2>
-<p>I’m grateful for you — always. ❤️</p>
+<p>I’m grateful for you — always ❤️</p>
 <button onclick="location.reload()">Replay our story</button>
 `;
 }
