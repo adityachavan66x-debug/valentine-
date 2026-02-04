@@ -13,7 +13,7 @@ justify-content:center;
 align-items:center;
 font-family:Arial;
 overflow:hidden;
-transition:background 1s;
+background:#ffc0cb;
 }
 
 .card{
@@ -22,7 +22,6 @@ padding:35px;
 border-radius:20px;
 max-width:420px;
 text-align:center;
-z-index:2;
 }
 
 img{
@@ -40,11 +39,12 @@ border-radius:10px;
 cursor:pointer;
 }
 
-#no{position:absolute;}
+#no{
+position:absolute;
+}
 
 .heart{
 position:absolute;
-color:red;
 animation:float 6s infinite;
 opacity:.6;
 }
@@ -53,7 +53,6 @@ opacity:.6;
 0%{transform:translateY(0)}
 100%{transform:translateY(-800px)}
 }
-
 </style>
 </head>
 
@@ -66,30 +65,21 @@ opacity:.6;
 </audio>
 
 <script>
-let box = document.getElementById("box");
 
-let slides=[
+const box = document.getElementById("box");
+
+const slides = [
 {bg:"#ffc0cb",title:"I saw you at the gym.",text:"First time… couldn’t get you out of my mind.",img:"photo.jpg"},
 {bg:"#ffb6c1",title:"",text:"Crazy part? I liked you for almost 2 years without knowing you."},
 {bg:"#ffd1dc",title:"January 10th.",text:"That’s when I finally got the guts and started talking to you."},
 {bg:"#ffe4e1",title:"",text:"First time we met… awkward 😅 but perfect."},
-{bg:"#ffc0cb",title:"",text":"Then we hit it off. Laughing. Hanging out. Falling."},
-{bg:"#ffb6c1",title:"",text":"On Girlfriend’s Day, I officially asked you out ❤️"},
-{bg:"#ffd1dc",title:"",text":"And now it’s that time of year…"},
-{bg:"#ffe4e1",title:"",text":"I’m blessed to ask my girlfriend something special."}
+{bg:"#ffc0cb",title:"",text:"Then we hit it off. Laughing. Hanging out. Falling."},
+{bg:"#ffb6c1",title:"",text:"On Girlfriend’s Day, I officially asked you out ❤️"},
+{bg:"#ffd1dc",title:"",text:"And now it’s that time of year…"},
+{bg:"#ffe4e1",title:"",text:"I’m blessed to ask my girlfriend something special."}
 ];
 
 let i=0;
-
-function type(txt,el){
-let j=0;
-el.innerHTML="";
-let interval=setInterval(()=>{
-el.innerHTML+=txt[j];
-j++;
-if(j>=txt.length)clearInterval(interval);
-},40);
-}
 
 function next(){
 if(i>=slides.length){valentine();return;}
@@ -99,11 +89,10 @@ document.body.style.background=slides[i].bg;
 box.innerHTML=`
 ${slides[i].img?`<img src="${slides[i].img}">`:""}
 <h2>${slides[i].title}</h2>
-<p id="text"></p>
+<p>${slides[i].text}</p>
 <button onclick="next()">Next</button>
 `;
 
-type(slides[i].text,document.getElementById("text"));
 i++;
 }
 
@@ -121,7 +110,7 @@ document.body.appendChild(h);
 
 function valentine(){
 hearts();
-music.play();
+document.getElementById("music").play();
 
 box.innerHTML=`
 <h1>Will you be my Valentine? 💘</h1>
@@ -147,3 +136,6 @@ box.innerHTML=`
 next();
 
 </script>
+
+</body>
+</html>
